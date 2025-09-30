@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv2Obsidian</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><span class="material-icons">description</span>arXiv2obsidian</h1>
+            <nav class="nav-links">
+            </nav>
+        </header>
+
+        <div id="env-warning" class="warning-card" style="display: none;">
+            <div class="warning-content">
+                <span class="material-icons">warning</span>
+                <span id="env-warning-message"></span>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="input-card">
+                <h2><span class="material-icons">info</span>Paper Information</h2>
+                <form id="paper-form">
+                    <div class="form-group">
+                        <label for="arxiv-id">
+                            <span class="material-icons">article</span>
+                            arXiv ID (e.g., 1234.56789)
+                        </label>
+                        <input type="text" id="arxiv-id" name="arxiv_id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">
+                            <span class="material-icons">local_offer</span>
+                            Tags (comma-separated)
+                        </label>
+                        <div class="autocomplete-container">
+                            <input type="text" id="tags" name="tags" autocomplete="off">
+                            <div id="tag-suggestions" class="tag-suggestions"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conference">
+                            <span class="material-icons">book</span>
+                            conference
+                        </label>
+                        <input type="text" id="conference" name="conference">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="url">
+                            <span class="material-icons">link</span>
+                            URL
+                        </label>
+                        <input type="url" id="url" name="url">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memo">
+                            <span class="material-icons">note</span>
+                            Memo
+                        </label>
+                        <input type="text" id="memo" name="memo">
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <h2><span class="material-icons">preview</span>Preview</h2>
+                <div id="preview-container" class="preview-container">
+                    <div id="preview-placeholder" class="preview-placeholder">
+                        <span class="material-icons">visibility</span>
+                        <p>Preview will appear here</p>
+                    </div>
+                    <div id="preview-content" style="display: none;">
+                        <div id="frontmatter-preview" class="frontmatter-preview"></div>
+                        <div id="markdown-preview" class="markdown-preview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button type="button" id="save-button" class="save-button" disabled>
+                    <span id="save-button-text">Save to Obsidian</span>
+                </button>
+                <div id="status-message" class="status-message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
